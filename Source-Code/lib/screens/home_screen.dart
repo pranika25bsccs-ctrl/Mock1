@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/seed_activities.dart';
 import '../models/activity.dart';
 import '../providers/weekend_controller.dart';
+import '../services/mood_recommender.dart';
 import '../theme/app_theme.dart';
 import '../utils/weekend_utils.dart';
 import '../widgets/add_to_plan_sheet.dart';
@@ -32,6 +33,7 @@ class _HomeScreenState extends State<HomeScreen>
   late final PageController _featuredController;
   late final AnimationController _ambientController;
   int _featuredIndex = 0;
+  UserMood _selectedMood = UserMood.happy;
 
   @override
   void initState() {
@@ -236,6 +238,83 @@ class _HomeScreenState extends State<HomeScreen>
                   onExploreOutdoor: () =>
                       widget.onOpenExplore(ActivityCategory.outdoor),
                 ),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
+            sliver: SliverToBoxAdapter(
+              child: Text(
+                'How are you feeling?',
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 44,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: UserMood.values.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final mood = UserMood.values[index];
+                  final selected = mood == _selectedMood;
+                  return ChoiceChip(
+                    label: Text('${mood.emoji} ${mood.label}'),
+                    selected: selected,
+                    selectedColor: pastel.lavenderSoft,
+                    onSelected: (_) => setState(() => _selectedMood = mood),
+                  );
+                },
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: Column(
+                children: MoodRecommender.recommendFor(_selectedMood)
+                    .map(
+                      (activity) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: PastelPressable(
+                          onTap: () => _openAddSheet(activity),
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: activity.category.softBg(pastel),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Icon(
+                                  activity.category.icon,
+                                  color: activity.category.accent(pastel),
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    activity.title,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                ),
+                                Text(
+                                  WeekendUtils.formatDuration(
+                                    activity.durationMinutes,
+                                  ),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
               ),
             ),
           ),

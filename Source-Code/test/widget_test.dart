@@ -9,6 +9,7 @@ import 'package:rainwater_calculator/screens/relaxation_screen.dart';
 import 'package:rainwater_calculator/services/ai_recommendation_service.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/services/balanced_scheduler.dart';
+import 'package:rainwater_calculator/services/mood_recommender.dart';
 import 'package:rainwater_calculator/services/schedule_generator.dart';
 import 'package:rainwater_calculator/services/time_manager.dart';
 
@@ -37,6 +38,7 @@ void main() {
     expect(find.text('WeekendWise'), findsOneWidget);
     expect(find.text('Weekend weather'), findsOneWidget);
     expect(find.text('My planner'), findsOneWidget);
+    expect(find.text('Surprise me'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Saturday & Sunday plans'),
@@ -51,7 +53,6 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Relaxation suggestions'), findsOneWidget);
-    expect(find.text('Surprise me'), findsOneWidget);
 
   });
 
@@ -177,6 +178,18 @@ void main() {
     expect(result.poweredByGemini, isFalse);
     for (final activity in result.activities) {
       expect(activity.durationMinutes, lessThanOrEqualTo(90));
+    }
+  });
+
+  test('MoodRecommender returns tailored activities for every mood', () {
+    for (final mood in UserMood.values) {
+      final recs = MoodRecommender.recommendFor(mood);
+      expect(recs, isNotEmpty);
+    }
+    final tiredRecs = MoodRecommender.recommendFor(UserMood.tired);
+    for (final item in tiredRecs) {
+      expect(item.energyLevel, 1);
+      expect(item.isIndoor, isTrue);
     }
   });
 
