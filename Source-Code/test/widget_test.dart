@@ -6,6 +6,7 @@ import 'package:rainwater_calculator/data/seed_activities.dart';
 import 'package:rainwater_calculator/models/activity.dart';
 import 'package:rainwater_calculator/providers/weekend_controller.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
+import 'package:rainwater_calculator/services/balanced_scheduler.dart';
 
 void main() {
   AuthController signedInAuth() => AuthController(
@@ -141,6 +142,23 @@ void main() {
     expect(custom.description, 'Bring pastel pencils to the terrace');
     expect(custom.timing, '5:30 PM – 6:30 PM');
     expect(custom.priority, PlanPriority.high);
+
+    controller.applyBalancedSchedule();
+    final satStatus = BalancedScheduler.evaluateDay(
+      WeekendDay.saturday,
+      controller.itemsForDay(WeekendDay.saturday),
+    );
+    final sunStatus = BalancedScheduler.evaluateDay(
+      WeekendDay.sunday,
+      controller.itemsForDay(WeekendDay.sunday),
+    );
+    expect(satStatus.isOvercrowded, isFalse);
+    expect(sunStatus.isOvercrowded, isFalse);
+    final allPillars = <SchedulePillar>{
+      ...satStatus.coveredPillars,
+      ...sunStatus.coveredPillars,
+    };
+    expect(allPillars.length, SchedulePillar.values.length);
   });
 
   test('AuthController validates, registers, logs in, and logs out securely',

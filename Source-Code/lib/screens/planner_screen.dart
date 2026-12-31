@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/seed_activities.dart';
 import '../models/activity.dart';
 import '../providers/weekend_controller.dart';
+import '../services/balanced_scheduler.dart';
 import '../theme/app_theme.dart';
 import '../utils/weekend_utils.dart';
 import '../widgets/animated_entrance.dart';
@@ -143,6 +144,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
         dayItems.fold<int>(0, (sum, item) => sum + item.durationMinutes);
     final dayCompleted = dayItems.where((i) => i.isCompleted).length;
     final dayProgress = dayItems.isEmpty ? 0.0 : dayCompleted / dayItems.length;
+    final balance = BalancedScheduler.evaluateDay(_selectedDay, dayItems);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -274,6 +276,42 @@ class _PlannerScreenState extends State<PlannerScreen> {
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: pastel.ink.withValues(alpha: 0.72),
                                 ),
+                              ),
+                              const SizedBox(height: 6),
+                              Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Text(
+                                      balance.isOvercrowded
+                                          ? 'Day looks crowded — consider trimming'
+                                          : 'Uncrowded · ${balance.coveredPillars.length}/5 life pillars',
+                                      style:
+                                          theme.textTheme.labelSmall?.copyWith(
+                                        color: balance.isOvercrowded
+                                            ? pastel.rose
+                                            : pastel.ink,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      widget.controller.applyBalancedSchedule();
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Applied 5-pillar balanced weekend',
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    style: TextButton.styleFrom(
+                                      visualDensity: VisualDensity.compact,
+                                    ),
+                                    child: const Text('Auto-balance'),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

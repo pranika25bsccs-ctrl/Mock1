@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/seed_activities.dart';
 import '../models/activity.dart';
+import '../services/balanced_scheduler.dart';
 
 class WeekendController extends ChangeNotifier {
   WeekendController() {
@@ -237,6 +238,12 @@ class WeekendController extends ChangeNotifier {
       );
     }
     _plans = nextPlans;
+    notifyListeners();
+    _persist();
+  }
+
+  void applyBalancedSchedule() {
+    _plans = BalancedScheduler.generateBalancedWeekend();
     notifyListeners();
     _persist();
   }
