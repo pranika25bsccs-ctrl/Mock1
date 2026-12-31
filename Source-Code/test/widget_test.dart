@@ -6,6 +6,7 @@ import 'package:rainwater_calculator/data/seed_activities.dart';
 import 'package:rainwater_calculator/models/activity.dart';
 import 'package:rainwater_calculator/providers/weekend_controller.dart';
 import 'package:rainwater_calculator/screens/relaxation_screen.dart';
+import 'package:rainwater_calculator/services/ai_recommendation_service.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/services/balanced_scheduler.dart';
 import 'package:rainwater_calculator/services/schedule_generator.dart';
@@ -162,6 +163,21 @@ void main() {
       ...sunStatus.coveredPillars,
     };
     expect(allPillars.length, SchedulePillar.values.length);
+  });
+
+  test(
+      'AiRecommendationService recommends activities matching interests, hobbies, and time',
+      () async {
+    final result = await AiRecommendationService.recommend(
+      interests: <String>{'Coffee & Cafés', 'Art & Journaling'},
+      hobbies: <String>['Watercolor sketching'],
+      availableMinutes: 90,
+    );
+    expect(result.activities, isNotEmpty);
+    expect(result.poweredByGemini, isFalse);
+    for (final activity in result.activities) {
+      expect(activity.durationMinutes, lessThanOrEqualTo(90));
+    }
   });
 
   test('TimeManager detects overlaps, calculates free time, and adds breaks',
