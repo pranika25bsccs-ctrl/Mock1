@@ -8,6 +8,7 @@ import 'package:rainwater_calculator/providers/weekend_controller.dart';
 import 'package:rainwater_calculator/screens/relaxation_screen.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/services/balanced_scheduler.dart';
+import 'package:rainwater_calculator/services/schedule_generator.dart';
 import 'package:rainwater_calculator/services/time_manager.dart';
 
 void main() {
@@ -207,6 +208,27 @@ void main() {
     expect(summary.breakMinutes, 15);
     expect(summary.freeMinutes, 840 - 120 - 15);
     expect(summary.overlapCount, 0);
+  });
+
+  test(
+      'ScheduleGenerator builds schedule from interests, time, priority, and energy',
+      () {
+    final generated = ScheduleGenerator.generate(
+      const SchedulePreferences(
+        interests: <String>{'Coffee & Cafés', 'Art & Journaling'},
+        availableMinutesPerDay: 180,
+        defaultPriority: PlanPriority.high,
+        maxEnergyLevel: 1,
+      ),
+    );
+    expect(generated, isNotEmpty);
+    for (final item in generated) {
+      expect(item.priority, PlanPriority.high);
+      final source = SeedActivities.byId(item.activityId);
+      if (source != null) {
+        expect(source.energyLevel, lessThanOrEqualTo(1));
+      }
+    }
   });
 
   test('RelaxationScreen includes all 7 relaxation rituals', () {
