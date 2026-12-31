@@ -125,6 +125,22 @@ void main() {
 
     controller.applyTemplate(SeedActivities.templates.first);
     expect(controller.plans.length, SeedActivities.templates.first.slots.length);
+
+    controller.addCustomPlan(
+      title: 'Sunset Sketching',
+      category: ActivityCategory.creative,
+      day: WeekendDay.saturday,
+      slot: TimeSlot.evening,
+      durationMinutes: 60,
+      estimatedCost: 0,
+      description: 'Bring pastel pencils to the terrace',
+      timing: '5:30 PM – 6:30 PM',
+      priority: PlanPriority.high,
+    );
+    final custom = controller.plans.last;
+    expect(custom.description, 'Bring pastel pencils to the terrace');
+    expect(custom.timing, '5:30 PM – 6:30 PM');
+    expect(custom.priority, PlanPriority.high);
   });
 
   test('AuthController validates, registers, logs in, and logs out securely',

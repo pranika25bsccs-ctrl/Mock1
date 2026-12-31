@@ -203,6 +203,42 @@ class ActivityModel {
   }
 }
 
+enum PlanPriority {
+  low('Low'),
+  medium('Medium'),
+  high('High');
+
+  const PlanPriority(this.label);
+  final String label;
+
+  Color accent(PastelPalette p) {
+    switch (this) {
+      case PlanPriority.low:
+        return p.mint;
+      case PlanPriority.medium:
+        return p.butter;
+      case PlanPriority.high:
+        return p.rose;
+    }
+  }
+
+  Color softBg(PastelPalette p) {
+    switch (this) {
+      case PlanPriority.low:
+        return p.mintSoft;
+      case PlanPriority.medium:
+        return p.butterSoft;
+      case PlanPriority.high:
+        return p.roseSoft;
+    }
+  }
+
+  static PlanPriority fromName(String name) => PlanPriority.values.firstWhere(
+        (p) => p.name == name,
+        orElse: () => PlanPriority.medium,
+      );
+}
+
 @immutable
 class PlannedItem {
   const PlannedItem({
@@ -214,6 +250,9 @@ class PlannedItem {
     required this.slot,
     required this.durationMinutes,
     required this.estimatedCost,
+    this.description = '',
+    this.timing = '',
+    this.priority = PlanPriority.medium,
     this.notes = '',
     this.isCompleted = false,
   });
@@ -226,6 +265,9 @@ class PlannedItem {
   final TimeSlot slot;
   final int durationMinutes;
   final int estimatedCost;
+  final String description;
+  final String timing;
+  final PlanPriority priority;
   final String notes;
   final bool isCompleted;
 
@@ -238,6 +280,9 @@ class PlannedItem {
     TimeSlot? slot,
     int? durationMinutes,
     int? estimatedCost,
+    String? description,
+    String? timing,
+    PlanPriority? priority,
     String? notes,
     bool? isCompleted,
   }) {
@@ -250,6 +295,9 @@ class PlannedItem {
       slot: slot ?? this.slot,
       durationMinutes: durationMinutes ?? this.durationMinutes,
       estimatedCost: estimatedCost ?? this.estimatedCost,
+      description: description ?? this.description,
+      timing: timing ?? this.timing,
+      priority: priority ?? this.priority,
       notes: notes ?? this.notes,
       isCompleted: isCompleted ?? this.isCompleted,
     );
@@ -264,6 +312,9 @@ class PlannedItem {
         'slot': slot.name,
         'durationMinutes': durationMinutes,
         'estimatedCost': estimatedCost,
+        'description': description,
+        'timing': timing,
+        'priority': priority.name,
         'notes': notes,
         'isCompleted': isCompleted,
       };
@@ -278,6 +329,9 @@ class PlannedItem {
       slot: TimeSlot.fromName(json['slot'] as String? ?? 'morning'),
       durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 60,
       estimatedCost: (json['estimatedCost'] as num?)?.toInt() ?? 0,
+      description: json['description'] as String? ?? '',
+      timing: json['timing'] as String? ?? '',
+      priority: PlanPriority.fromName(json['priority'] as String? ?? 'medium'),
       notes: json['notes'] as String? ?? '',
       isCompleted: json['isCompleted'] as bool? ?? false,
     );

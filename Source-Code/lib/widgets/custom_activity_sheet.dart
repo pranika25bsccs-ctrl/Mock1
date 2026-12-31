@@ -15,6 +15,9 @@ Future<void> showCustomActivitySheet({
     required TimeSlot slot,
     required int durationMinutes,
     required int estimatedCost,
+    required String description,
+    required String timing,
+    required PlanPriority priority,
     required String notes,
   }) onSave,
 }) {
@@ -31,6 +34,9 @@ Future<void> showCustomActivitySheet({
         required slot,
         required durationMinutes,
         required estimatedCost,
+        required description,
+        required timing,
+        required priority,
         required notes,
       }) {
         Navigator.of(sheetContext).pop();
@@ -41,6 +47,9 @@ Future<void> showCustomActivitySheet({
           slot: slot,
           durationMinutes: durationMinutes,
           estimatedCost: estimatedCost,
+          description: description,
+          timing: timing,
+          priority: priority,
           notes: notes,
         );
       },
@@ -62,6 +71,9 @@ class _CustomActivitySheet extends StatefulWidget {
     required TimeSlot slot,
     required int durationMinutes,
     required int estimatedCost,
+    required String description,
+    required String timing,
+    required PlanPriority priority,
     required String notes,
   }) onSave;
 
@@ -71,18 +83,23 @@ class _CustomActivitySheet extends StatefulWidget {
 
 class _CustomActivitySheetState extends State<_CustomActivitySheet> {
   final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
+  final TextEditingController _timingController = TextEditingController();
   final TextEditingController _costController =
       TextEditingController(text: '0');
   final TextEditingController _notesController = TextEditingController();
   ActivityCategory _category = ActivityCategory.cozy;
   late WeekendDay _day = widget.initialDay;
   TimeSlot _slot = TimeSlot.morning;
+  PlanPriority _priority = PlanPriority.medium;
   int _durationMinutes = 90;
   String? _error;
 
   @override
   void dispose() {
     _titleController.dispose();
+    _descriptionController.dispose();
+    _timingController.dispose();
     _costController.dispose();
     _notesController.dispose();
     super.dispose();
@@ -103,6 +120,9 @@ class _CustomActivitySheetState extends State<_CustomActivitySheet> {
       slot: _slot,
       durationMinutes: _durationMinutes,
       estimatedCost: cost.clamp(0, 50000),
+      description: _descriptionController.text,
+      timing: _timingController.text,
+      priority: _priority,
       notes: _notesController.text,
     );
   }
@@ -137,10 +157,44 @@ class _CustomActivitySheetState extends State<_CustomActivitySheet> {
                 if (_error != null) setState(() => _error = null);
               },
               decoration: InputDecoration(
-                labelText: 'Plan title',
+                labelText: 'Activity title',
                 hintText: 'Brunch with cousins, paint tote bag...',
                 errorText: _error,
               ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _descriptionController,
+              maxLines: 2,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                labelText: 'Description',
+                hintText: 'What will you do or bring?',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _timingController,
+              decoration: const InputDecoration(
+                labelText: 'Timing (e.g. 9:30 AM – 11:00 AM)',
+                prefixIcon: Icon(Icons.access_time_rounded),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text('Priority', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            SegmentedButton<PlanPriority>(
+              showSelectedIcon: false,
+              segments: PlanPriority.values
+                  .map(
+                    (p) => ButtonSegment<PlanPriority>(
+                      value: p,
+                      label: Text(p.label),
+                    ),
+                  )
+                  .toList(),
+              selected: <PlanPriority>{_priority},
+              onSelectionChanged: (s) => setState(() => _priority = s.first),
             ),
             const SizedBox(height: 16),
             Text('Mood category', style: theme.textTheme.titleSmall),

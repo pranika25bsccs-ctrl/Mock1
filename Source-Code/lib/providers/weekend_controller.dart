@@ -167,6 +167,9 @@ class WeekendController extends ChangeNotifier {
     required TimeSlot slot,
     required int durationMinutes,
     required int estimatedCost,
+    String description = '',
+    String timing = '',
+    PlanPriority priority = PlanPriority.medium,
     String notes = '',
   }) {
     final item = PlannedItem(
@@ -178,6 +181,9 @@ class WeekendController extends ChangeNotifier {
       slot: slot,
       durationMinutes: durationMinutes,
       estimatedCost: estimatedCost,
+      description: description.trim(),
+      timing: timing.trim(),
+      priority: priority,
       notes: notes.trim(),
     );
     _plans.add(item);

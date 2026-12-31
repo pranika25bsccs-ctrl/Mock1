@@ -55,6 +55,9 @@ class _PlannerScreenState extends State<PlannerScreen> {
         required slot,
         required durationMinutes,
         required estimatedCost,
+        required description,
+        required timing,
+        required priority,
         required notes,
       }) {
         widget.controller.addCustomPlan(
@@ -64,6 +67,9 @@ class _PlannerScreenState extends State<PlannerScreen> {
           slot: slot,
           durationMinutes: durationMinutes,
           estimatedCost: estimatedCost,
+          description: description,
+          timing: timing,
+          priority: priority,
           notes: notes,
         );
         setState(() => _selectedDay = day);
@@ -657,6 +663,29 @@ class _PlanTile extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: item.priority.softBg(pastel),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '${item.priority.label} priority',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: item.priority.accent(pastel),
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                        ),
+                        if (item.timing.isNotEmpty)
+                          Text(
+                            '· ${item.timing}',
+                            style: theme.textTheme.bodySmall,
+                          ),
                         Text(
                           '· ${WeekendUtils.formatDuration(item.durationMinutes)}',
                           style: theme.textTheme.bodySmall,
@@ -667,6 +696,15 @@ class _PlanTile extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (item.description.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 5),
+                      Text(
+                        item.description,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: pastel.ink.withValues(alpha: 0.78),
+                        ),
+                      ),
+                    ],
                     if (item.notes.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 6),
                       Text(
