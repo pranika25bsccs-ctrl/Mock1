@@ -8,6 +8,7 @@ import 'package:rainwater_calculator/providers/weekend_controller.dart';
 import 'package:rainwater_calculator/screens/relaxation_screen.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/services/balanced_scheduler.dart';
+import 'package:rainwater_calculator/services/time_manager.dart';
 
 void main() {
   AuthController signedInAuth() => AuthController(
@@ -160,6 +161,52 @@ void main() {
       ...sunStatus.coveredPillars,
     };
     expect(allPillars.length, SchedulePillar.values.length);
+  });
+
+  test('TimeManager detects overlaps, calculates free time, and adds breaks',
+      () {
+    const item1 = PlannedItem(
+      id: 't1',
+      activityId: null,
+      title: 'Morning Walk',
+      category: ActivityCategory.outdoor,
+      day: WeekendDay.saturday,
+      slot: TimeSlot.morning,
+      durationMinutes: 60,
+      estimatedCost: 0,
+      timing: '9:00 AM',
+    );
+    const overlapping = PlannedItem(
+      id: 't2',
+      activityId: null,
+      title: 'Coffee',
+      category: ActivityCategory.cozy,
+      day: WeekendDay.saturday,
+      slot: TimeSlot.morning,
+      durationMinutes: 45,
+      estimatedCost: 100,
+      timing: '9:30 AM',
+    );
+    const later = PlannedItem(
+      id: 't3',
+      activityId: null,
+      title: 'Reading',
+      category: ActivityCategory.cozy,
+      day: WeekendDay.saturday,
+      slot: TimeSlot.afternoon,
+      durationMinutes: 60,
+      estimatedCost: 0,
+      timing: '1:00 PM',
+    );
+
+    expect(TimeManager.hasOverlap(<PlannedItem>[item1], overlapping), isTrue);
+    expect(TimeManager.hasOverlap(<PlannedItem>[item1], later), isFalse);
+
+    final summary = TimeManager.summarizeDay(<PlannedItem>[item1, later]);
+    expect(summary.plannedMinutes, 120);
+    expect(summary.breakMinutes, 15);
+    expect(summary.freeMinutes, 840 - 120 - 15);
+    expect(summary.overlapCount, 0);
   });
 
   test('RelaxationScreen includes all 7 relaxation rituals', () {

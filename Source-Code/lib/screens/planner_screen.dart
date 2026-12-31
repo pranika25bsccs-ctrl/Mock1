@@ -5,6 +5,7 @@ import '../data/seed_activities.dart';
 import '../models/activity.dart';
 import '../providers/weekend_controller.dart';
 import '../services/balanced_scheduler.dart';
+import '../services/time_manager.dart';
 import '../theme/app_theme.dart';
 import '../utils/weekend_utils.dart';
 import '../widgets/animated_entrance.dart';
@@ -145,6 +146,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
     final dayCompleted = dayItems.where((i) => i.isCompleted).length;
     final dayProgress = dayItems.isEmpty ? 0.0 : dayCompleted / dayItems.length;
     final balance = BalancedScheduler.evaluateDay(_selectedDay, dayItems);
+    final timeSummary = TimeManager.summarizeDay(dayItems);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -275,6 +277,17 @@ class _PlannerScreenState extends State<PlannerScreen> {
                                 '${WeekendUtils.formatDuration(dayMinutes)} · ${WeekendUtils.formatCost(dayCost)} · $dayCompleted/${dayItems.length} done',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: pastel.ink.withValues(alpha: 0.72),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Free: ${WeekendUtils.formatDuration(timeSummary.freeMinutes)} · Breaks: ${timeSummary.breakMinutes}m'
+                                '${timeSummary.overlapCount > 0 ? ' · ${timeSummary.overlapCount} overlap' : ''}',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: timeSummary.overlapCount > 0
+                                      ? pastel.rose
+                                      : pastel.ink.withValues(alpha: 0.78),
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 6),
