@@ -2,11 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'models/activity.dart';
+import 'providers/profile_controller.dart';
 import 'providers/weekend_controller.dart';
 import 'screens/auth_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/planner_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/saved_screen.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
@@ -16,10 +18,12 @@ class WeekendWiseApp extends StatefulWidget {
     super.key,
     this.controller,
     this.authController,
+    this.profileController,
   });
 
   final WeekendController? controller;
   final AuthController? authController;
+  final ProfileController? profileController;
 
   @override
   State<WeekendWiseApp> createState() => _WeekendWiseAppState();
@@ -28,8 +32,10 @@ class WeekendWiseApp extends StatefulWidget {
 class _WeekendWiseAppState extends State<WeekendWiseApp> {
   late final WeekendController _controller;
   late final AuthController _authController;
+  late final ProfileController _profileController;
   late final bool _ownsController;
   late final bool _ownsAuthController;
+  late final bool _ownsProfileController;
   int _selectedIndex = 0;
   ActivityCategory? _exploreCategory;
   WeekendDay? _plannerDay;
@@ -39,10 +45,14 @@ class _WeekendWiseAppState extends State<WeekendWiseApp> {
     super.initState();
     _ownsController = widget.controller == null;
     _ownsAuthController = widget.authController == null;
+    _ownsProfileController = widget.profileController == null;
     _controller = widget.controller ?? WeekendController();
     _authController = widget.authController ?? AuthController();
+    _profileController = widget.profileController ??
+        ProfileController(initialName: _authController.currentUser?.name);
     _controller.load();
     _authController.load();
+    _profileController.load();
   }
 
   @override
@@ -52,6 +62,9 @@ class _WeekendWiseAppState extends State<WeekendWiseApp> {
     }
     if (_ownsAuthController) {
       _authController.dispose();
+    }
+    if (_ownsProfileController) {
+      _profileController.dispose();
     }
     super.dispose();
   }
@@ -79,7 +92,9 @@ class _WeekendWiseAppState extends State<WeekendWiseApp> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[_controller, _authController]),
+      listenable: Listenable.merge(
+        <Listenable>[_controller, _authController, _profileController],
+      ),
       builder: (context, _) {
         final pages = <Widget>[
           HomeScreen(
@@ -101,6 +116,10 @@ class _WeekendWiseAppState extends State<WeekendWiseApp> {
             authController: _authController,
             onJumpToExplore: () => _openExplore(),
             onJumpToPlanner: (day) => _openPlanner(day),
+          ),
+          ProfileScreen(
+            profileController: _profileController,
+            authController: _authController,
           ),
         ];
 
@@ -184,6 +203,11 @@ class _FloatingPastelNavBar extends StatelessWidget {
       label: 'Saved',
       icon: Icons.favorite_outline_rounded,
       activeIcon: Icons.favorite_rounded,
+    ),
+    (
+      label: 'Profile',
+      icon: Icons.person_outline_rounded,
+      activeIcon: Icons.person_rounded,
     ),
   ];
 

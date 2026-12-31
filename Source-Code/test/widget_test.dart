@@ -83,6 +83,18 @@ void main() {
     await tester.pump(const Duration(milliseconds: 450));
     expect(find.text('Saved & balance'), findsOneWidget);
     expect(find.text('Mood balance'), findsOneWidget);
+
+    // Open Profile
+    await tester.tap(find.byIcon(Icons.person_outline_rounded));
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('Your profile'), findsOneWidget);
+    expect(find.text('Interests'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Weekend preferences'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Weekend preferences'), findsOneWidget);
   });
 
   test('WeekendController manages plans, favorites, and templates', () {
