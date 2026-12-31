@@ -1,0 +1,427 @@
+import '../models/activity.dart';
+
+abstract final class SeedActivities {
+  static const List<ActivityModel> all = <ActivityModel>[
+    ActivityModel(
+      id: 'slow-matcha-morning',
+      title: 'Slow Matcha & Reading',
+      subtitle: 'Quiet balcony café vibe at home',
+      description:
+          'Brew your favorite latte or matcha, silence notifications for an hour, and dive into the book sitting on your nightstand.',
+      category: ActivityCategory.cozy,
+      durationMinutes: 90,
+      estimatedCost: 150,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: false,
+      isFeatured: true,
+      tip: 'Put your phone in another room for the first 45 minutes.',
+    ),
+    ActivityModel(
+      id: 'golden-hour-park',
+      title: 'Golden Hour Park Picnic',
+      subtitle: 'Fresh air, fruit & playlists',
+      description:
+          'Spread a soft blanket under the trees with homemade iced tea, seasonal snacks, and your favorite chill acoustic playlist.',
+      category: ActivityCategory.outdoor,
+      durationMinutes: 120,
+      estimatedCost: 300,
+      energyLevel: 2,
+      isIndoor: false,
+      groupFriendly: true,
+      isFeatured: true,
+      tip: 'Arrive 75 minutes before sunset for the softest light.',
+    ),
+    ActivityModel(
+      id: 'bakery-crawl',
+      title: 'Local Bakery Crawl',
+      subtitle: 'Two hidden gems, one walk',
+      description:
+          'Pick two neighborhood bakeries within walking distance, split a flaky croissant and something sweet, and rate your top bite.',
+      category: ActivityCategory.foodie,
+      durationMinutes: 105,
+      estimatedCost: 600,
+      energyLevel: 2,
+      isIndoor: false,
+      groupFriendly: true,
+      isFeatured: true,
+      tip: 'Go early before the sourdough loaves sell out.',
+    ),
+    ActivityModel(
+      id: 'watercolor-journal',
+      title: 'Watercolor Postcards',
+      subtitle: 'Paint tiny memories & send one',
+      description:
+          'Play gentle lo-fi music and paint three postcard-sized landscapes or florals. Mail one to a friend just to brighten their week.',
+      category: ActivityCategory.creative,
+      durationMinutes: 90,
+      estimatedCost: 250,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: true,
+      isFeatured: true,
+      tip: 'Use thick paper and limit yourself to 3 pastel shades.',
+    ),
+    ActivityModel(
+      id: 'board-game-night',
+      title: 'Cozy Board Game Night',
+      subtitle: 'Snacks, laughter & friendly chaos',
+      description:
+          'Invite 2–4 friends over for a cozy tabletop session with fairy lights, warm popcorn, and one easy-to-learn party game.',
+      category: ActivityCategory.social,
+      durationMinutes: 180,
+      estimatedCost: 450,
+      energyLevel: 2,
+      isIndoor: true,
+      groupFriendly: true,
+      tip: 'Keep a 10-minute icebreaker game ready while folks arrive.',
+    ),
+    ActivityModel(
+      id: 'sunrise-stretch',
+      title: 'Sunrise Yoga & Breathwork',
+      subtitle: 'Unwind shoulders & reset posture',
+      description:
+          'Start slow with a 30-minute guided mobility flow followed by calm box breathing and a tall glass of warm lemon water.',
+      category: ActivityCategory.wellness,
+      durationMinutes: 45,
+      estimatedCost: 0,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: false,
+      tip: 'Open a window so morning air keeps the room fresh.',
+    ),
+    ActivityModel(
+      id: 'botanical-walk',
+      title: 'Botanical Photo Walk',
+      subtitle: 'Spot textures, leaves & sunlight',
+      description:
+          'Take a slow stroll through a garden or tree-lined avenue with only your phone camera and collect a mini color palette of shots.',
+      category: ActivityCategory.outdoor,
+      durationMinutes: 90,
+      estimatedCost: 0,
+      energyLevel: 3,
+      isIndoor: false,
+      groupFriendly: true,
+      tip: 'Try capturing 5 different shades of green and pastel blooms.',
+    ),
+    ActivityModel(
+      id: 'pasta-from-scratch',
+      title: 'Homemade Pasta Evening',
+      subtitle: 'Flour, basil & candlelit dinner',
+      description:
+          'Turn the kitchen into a tiny trattoria. Try a simple lemon-garlic butter sauce or slow-simmered roasted tomato pasta.',
+      category: ActivityCategory.foodie,
+      durationMinutes: 120,
+      estimatedCost: 500,
+      energyLevel: 2,
+      isIndoor: true,
+      groupFriendly: true,
+      tip: 'Prep and chop everything first so cooking feels effortless.',
+    ),
+    ActivityModel(
+      id: 'thrift-bookshop',
+      title: 'Indie Bookshop Wander',
+      subtitle: 'Discover a surprise paperback',
+      description:
+          'Browse a cozy independent bookstore without a list, pick one intriguing cover, and read the first chapter at a nearby table.',
+      category: ActivityCategory.cozy,
+      durationMinutes: 90,
+      estimatedCost: 400,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: false,
+      tip: 'Check the staff-recommendations shelf for hidden gems.',
+    ),
+    ActivityModel(
+      id: 'sunset-cycling',
+      title: 'Lakeside Breeze Cycling',
+      subtitle: 'Easy scenic ride along the water',
+      description:
+          'Rent or dust off your bike for a breezy, unhurried loop along quiet lanes or a lakefront trail with a hydration stop.',
+      category: ActivityCategory.outdoor,
+      durationMinutes: 75,
+      estimatedCost: 150,
+      energyLevel: 3,
+      isIndoor: false,
+      groupFriendly: true,
+      tip: 'Pack a light windbreaker and check tire pressure first.',
+    ),
+    ActivityModel(
+      id: 'diy-spa-reset',
+      title: 'Sunday Self-Care Reset',
+      subtitle: 'Sheet mask, herbal tea & tidy desk',
+      description:
+          'Swap sheets, light a mild candle, do a quick skincare ritual, and set out one calm outfit so Monday feels effortless.',
+      category: ActivityCategory.wellness,
+      durationMinutes: 75,
+      estimatedCost: 200,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: false,
+      tip: 'Pair it with an album you have not listened to in full.',
+    ),
+    ActivityModel(
+      id: 'pottery-workshop',
+      title: 'Clay & Ceramic Studio',
+      subtitle: 'Shape a mug or tiny trinket tray',
+      description:
+          'Spend a tactile afternoon molding air-dry or wheel-thrown clay. Zero perfection needed—wobbly edges give it character.',
+      category: ActivityCategory.creative,
+      durationMinutes: 150,
+      estimatedCost: 1200,
+      energyLevel: 2,
+      isIndoor: true,
+      groupFriendly: true,
+      tip: 'Trim nails short and wear clothes you do not mind dusting.',
+    ),
+    ActivityModel(
+      id: 'farmers-market',
+      title: 'Morning Farmers Market',
+      subtitle: 'Flowers, berries & warm chatter',
+      description:
+          'Bring a tote bag, pick up fresh produce and a small bouquet of flowers, and grab a fresh coconut or cold brew as you browse.',
+      category: ActivityCategory.social,
+      durationMinutes: 90,
+      estimatedCost: 550,
+      energyLevel: 2,
+      isIndoor: false,
+      groupFriendly: true,
+      tip: 'Carry small cash notes and a reusable canvas tote.',
+    ),
+    ActivityModel(
+      id: 'film-night-fort',
+      title: 'Comfort Movie Marathon',
+      subtitle: 'Blanket stack & homemade snacks',
+      description:
+          'Pick a feel-good animated classic or nostalgic duo, dim the lamps, and enjoy an uninterrupted cozy screening.',
+      category: ActivityCategory.cozy,
+      durationMinutes: 150,
+      estimatedCost: 0,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: true,
+      tip: 'Vote on snacks before pressing play.',
+    ),
+    ActivityModel(
+      id: 'vision-collage',
+      title: 'Month-Ahead Collage Journal',
+      subtitle: 'Cut, paste & dream softly',
+      description:
+          'Gather old magazines, pastel markers, and printed photos to build a visual mood board for your upcoming month.',
+      category: ActivityCategory.creative,
+      durationMinutes: 60,
+      estimatedCost: 0,
+      energyLevel: 1,
+      isIndoor: true,
+      groupFriendly: false,
+      tip: 'Focus on how you want your days to feel, not just tasks.',
+    ),
+    ActivityModel(
+      id: 'rooftop-sunset-tea',
+      title: 'Chai & Sunset Catch-Up',
+      subtitle: 'Unrushed talk with someone dear',
+      description:
+          'Call or meet a friend on a terrace with hot masala chai and catch up on the little wins from the week.',
+      category: ActivityCategory.social,
+      durationMinutes: 60,
+      estimatedCost: 100,
+      energyLevel: 1,
+      isIndoor: false,
+      groupFriendly: true,
+      tip: 'Ask everyone for their favorite small moment this week.',
+    ),
+  ];
+
+  static ActivityModel? byId(String? id) {
+    if (id == null) return null;
+    for (final a in all) {
+      if (a.id == id) return a;
+    }
+    return null;
+  }
+
+  static const List<WeekendTemplate> templates = <WeekendTemplate>[
+    WeekendTemplate(
+      id: 'cozy-reset',
+      title: 'Slow Cozy Reset',
+      tagline: 'Low spend, calm energy & zero rush',
+      category: ActivityCategory.cozy,
+      slots: <TemplateSlotSeed>[
+        TemplateSlotSeed(
+          activityId: 'slow-matcha-morning',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'thrift-bookshop',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'film-night-fort',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.evening,
+        ),
+        TemplateSlotSeed(
+          activityId: 'sunrise-stretch',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'watercolor-journal',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'diy-spa-reset',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.evening,
+        ),
+      ],
+    ),
+    WeekendTemplate(
+      id: 'foodie-friends',
+      title: 'Foodie & Friends',
+      tagline: 'Warm bites, laughter & good music',
+      category: ActivityCategory.foodie,
+      slots: <TemplateSlotSeed>[
+        TemplateSlotSeed(
+          activityId: 'bakery-crawl',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'golden-hour-park',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'board-game-night',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.evening,
+        ),
+        TemplateSlotSeed(
+          activityId: 'farmers-market',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'rooftop-sunset-tea',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'pasta-from-scratch',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.evening,
+        ),
+      ],
+    ),
+    WeekendTemplate(
+      id: 'sunlit-escape',
+      title: 'Sunlit Outdoor Escape',
+      tagline: 'Fresh breeze, photos & mindful pace',
+      category: ActivityCategory.outdoor,
+      slots: <TemplateSlotSeed>[
+        TemplateSlotSeed(
+          activityId: 'botanical-walk',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'golden-hour-park',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'rooftop-sunset-tea',
+          day: WeekendDay.saturday,
+          slot: TimeSlot.evening,
+        ),
+        TemplateSlotSeed(
+          activityId: 'sunrise-stretch',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.morning,
+        ),
+        TemplateSlotSeed(
+          activityId: 'sunset-cycling',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.afternoon,
+        ),
+        TemplateSlotSeed(
+          activityId: 'diy-spa-reset',
+          day: WeekendDay.sunday,
+          slot: TimeSlot.evening,
+        ),
+      ],
+    ),
+  ];
+
+  static List<PlannedItem> defaultPlans() {
+    return <PlannedItem>[
+      const PlannedItem(
+        id: 'seed-1',
+        activityId: 'slow-matcha-morning',
+        title: 'Slow Matcha & Reading',
+        category: ActivityCategory.cozy,
+        day: WeekendDay.saturday,
+        slot: TimeSlot.morning,
+        durationMinutes: 90,
+        estimatedCost: 150,
+        notes: 'Finish chapter 4 with iced oat matcha',
+      ),
+      const PlannedItem(
+        id: 'seed-2',
+        activityId: 'golden-hour-park',
+        title: 'Golden Hour Park Picnic',
+        category: ActivityCategory.outdoor,
+        day: WeekendDay.saturday,
+        slot: TimeSlot.afternoon,
+        durationMinutes: 120,
+        estimatedCost: 300,
+        notes: 'Bring woven blanket & chilled grapes',
+      ),
+      const PlannedItem(
+        id: 'seed-3',
+        activityId: 'board-game-night',
+        title: 'Cozy Board Game Night',
+        category: ActivityCategory.social,
+        day: WeekendDay.saturday,
+        slot: TimeSlot.evening,
+        durationMinutes: 180,
+        estimatedCost: 450,
+      ),
+      const PlannedItem(
+        id: 'seed-4',
+        activityId: 'bakery-crawl',
+        title: 'Local Bakery Crawl',
+        category: ActivityCategory.foodie,
+        day: WeekendDay.sunday,
+        slot: TimeSlot.morning,
+        durationMinutes: 105,
+        estimatedCost: 600,
+        notes: 'Try the pistachio croissant first',
+      ),
+      const PlannedItem(
+        id: 'seed-5',
+        activityId: 'watercolor-journal',
+        title: 'Watercolor Postcards',
+        category: ActivityCategory.creative,
+        day: WeekendDay.sunday,
+        slot: TimeSlot.afternoon,
+        durationMinutes: 90,
+        estimatedCost: 250,
+      ),
+      const PlannedItem(
+        id: 'seed-6',
+        activityId: 'diy-spa-reset',
+        title: 'Sunday Self-Care Reset',
+        category: ActivityCategory.wellness,
+        day: WeekendDay.sunday,
+        slot: TimeSlot.evening,
+        durationMinutes: 75,
+        estimatedCost: 200,
+      ),
+    ];
+  }
+}
