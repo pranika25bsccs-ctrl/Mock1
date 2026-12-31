@@ -9,6 +9,7 @@ import '../widgets/add_to_plan_sheet.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/pastel_pressable.dart';
 import '../widgets/surprise_me_dialog.dart';
+import 'relaxation_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -304,8 +305,14 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                   TextButton(
-                    onPressed: () =>
-                        widget.onOpenExplore(ActivityCategory.wellness),
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              RelaxationScreen(controller: widget.controller),
+                        ),
+                      );
+                    },
                     child: const Text('More calm'),
                   ),
                 ],

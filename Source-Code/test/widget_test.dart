@@ -5,6 +5,7 @@ import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/data/seed_activities.dart';
 import 'package:rainwater_calculator/models/activity.dart';
 import 'package:rainwater_calculator/providers/weekend_controller.dart';
+import 'package:rainwater_calculator/screens/relaxation_screen.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/services/balanced_scheduler.dart';
 
@@ -159,6 +160,22 @@ void main() {
       ...sunStatus.coveredPillars,
     };
     expect(allPillars.length, SchedulePillar.values.length);
+  });
+
+  test('RelaxationScreen includes all 7 relaxation rituals', () {
+    final titles = RelaxationScreen.rituals.map((r) => r.title).toList();
+    expect(
+      titles,
+      containsAll(<String>[
+        'Meditation',
+        'Reading',
+        'Music',
+        'Sleeping',
+        'Skincare',
+        'Hobbies',
+        'Peaceful Personal Time',
+      ]),
+    );
   });
 
   test('AuthController validates, registers, logs in, and logs out securely',
